@@ -2,7 +2,7 @@
 # The tests exercise build/build.py without network access. pyarrow and
 # shapely let the place-stream tests feed real Arrow batches through the
 # parser; overturemaps itself is not required.
-pyyaml==6.0.3
+pyyaml==6.0.4
 pmtiles==3.8.1
 pytest==9.2.0
 pyarrow==26.0.1
