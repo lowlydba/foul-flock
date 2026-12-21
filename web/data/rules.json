@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14T07:22:41.445187+00:00",
+ "generated_at": "2026-12-21T06:57:00.796156+00:00",
  "default_heuristic_buffer_m": 100,
  "heuristic_scan_max_m": 400,
  "sliders": {
@@ -24,24 +24,24 @@
   "VA",
   "WA"
  ],
- "camera_count": 33944,
- "clear_camera_count": 27105,
- "clear_cone_count": 27785,
- "place_count": 8224,
+ "camera_count": 31282,
+ "clear_camera_count": 25270,
+ "clear_cone_count": 25618,
+ "place_count": 8617,
  "rule_bounds": [
   -124.7544,
   36.5408,
   -75.2427,
   49.0024
  ],
- "flagged_count": 462,
- "guideline_count": 2892,
+ "flagged_count": 467,
+ "guideline_count": 2058,
  "guideline_states": [
   "CT",
   "FL",
   "TX"
  ],
- "match_count": 635,
+ "match_count": 669,
  "rules": [
   {
    "state_code": "WA",
