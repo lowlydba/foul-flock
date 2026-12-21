@@ -3,7 +3,7 @@
 # shapely let the place-stream tests feed real Arrow batches through the
 # parser; overturemaps itself is not required.
 pyyaml==6.0.4
-pmtiles==3.8.1
+pmtiles==3.8.2
 pytest==9.2.0
 pyarrow==26.0.1
 shapely==2.2.0
