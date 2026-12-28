@@ -19,7 +19,9 @@ let requested = [];
 let fixtureOverrides = { missing: [], rules: null };
 
 before(async () => {
-  browser = await puppeteer.launch({ args: ["--no-sandbox"] });
+  // CI runners have no GPU, and Chrome only falls back to software WebGL
+  // (SwiftShader), which MapLibre needs, when explicitly allowed.
+  browser = await puppeteer.launch({ args: ["--no-sandbox", "--enable-unsafe-swiftshader"] });
 }, HARD_TIMEOUT);
 after(async () => {
   if (browser) await browser.close();
