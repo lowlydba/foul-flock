@@ -91,7 +91,7 @@ jobs:
 
       - name: Run pa11y-ci
         id: pa11y
-        uses: lowlysre/pa11y-ci-action@84174759cd514bd3ea3bcaa30dc1798dde81f713 # v1.1.0
+        uses: lowlysre/pa11y-ci-action@0ba782823edbef6de46a06888e9011c3e98b7c57 # v1.2.0
         env:
           A11Y_SCHEME: ${{ matrix.scheme }}
         with:
