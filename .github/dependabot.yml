@@ -1,40 +1,86 @@
 # Dependabot: version updates for every ecosystem in the repo.
 # Actions are SHA-pinned with version comments; dependabot understands
 # that convention and bumps both the SHA and the comment.
+#
+# Updates are grouped across ecosystems into two PRs per run: one for
+# minor/patch bumps and one for major bumps. Each ecosystem is listed
+# twice, once per group, and each entry ignores the other group's
+# update types. Schedules live on the groups, not the entries.
 version: 2
-updates:
-  - package-ecosystem: github-actions
-    directory: "/"
+
+multi-ecosystem-groups:
+  minor-patch:
     schedule:
       interval: weekly
       day: monday
+  major:
+    schedule:
+      interval: weekly
+      day: monday
+
+updates:
+  # Minor and patch updates, all ecosystems
+  - package-ecosystem: github-actions
+    directory: "/"
+    multi-ecosystem-group: minor-patch
+    patterns: ["*"]
     cooldown:
       default-days: 7
-    groups:
-      actions:
-        patterns: ["*"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: npm
     directory: "/"
-    schedule:
-      interval: weekly
-      day: monday
+    multi-ecosystem-group: minor-patch
+    patterns: ["*"]
     cooldown:
       default-days: 7
-    groups:
-      npm-dev:
-        dependency-type: development
-        patterns: ["*"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: pip
     directories:
       - "/build"
       - "/tests/python"
-    schedule:
-      interval: weekly
-      day: monday
+    multi-ecosystem-group: minor-patch
+    patterns: ["*"]
     cooldown:
       default-days: 7
-    groups:
-      python:
-        patterns: ["*"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+
+  # Major updates, all ecosystems
+  - package-ecosystem: github-actions
+    directory: "/"
+    multi-ecosystem-group: major
+    patterns: ["*"]
+    cooldown:
+      default-days: 7
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-minor", "version-update:semver-patch"]
+
+  - package-ecosystem: npm
+    directory: "/"
+    multi-ecosystem-group: major
+    patterns: ["*"]
+    cooldown:
+      default-days: 7
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-minor", "version-update:semver-patch"]
+
+  - package-ecosystem: pip
+    directories:
+      - "/build"
+      - "/tests/python"
+    multi-ecosystem-group: major
+    patterns: ["*"]
+    cooldown:
+      default-days: 7
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-minor", "version-update:semver-patch"]
