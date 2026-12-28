@@ -5,5 +5,5 @@
 pyyaml==6.0.4
 pmtiles==3.8.2
 pytest==9.2.0
-pyarrow==26.0.1
+pyarrow==27.0.0
 shapely==2.2.0
