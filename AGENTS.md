@@ -358,8 +358,9 @@ Checks after any rules change:
   rules.json. If you change build behavior, extend tests/python too.
 - Python deps are pinned in build/requirements.txt (runtime) and
   tests/python/requirements.txt (tests); dependabot
-  (.github/dependabot.yml) bumps actions, npm, and pip weekly in grouped
-  PRs.
+  (.github/dependabot.yml) bumps actions, npm, and pip weekly through
+  multi-ecosystem groups: one PR for all minor/patch bumps and one for
+  all major bumps.
 - Keep GitHub Actions `uses:` entries pinned to full commit SHAs with a
   `# vX.Y.Z` comment.
 - Workflow conventions (enforced by the zizmor workflow at persona
